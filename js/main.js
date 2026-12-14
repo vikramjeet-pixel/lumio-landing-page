@@ -8,7 +8,7 @@ document.querySelectorAll("[data-money]").forEach(function(el){
   el.textContent = half + half;
 });
 document.querySelectorAll("[data-topics]").forEach(function(el){
-  var half = "CREDIT SCORE ✦ SIP ✦ MUTUAL FUNDS ✦ PAPER TRADING ✦ GOAL POTS ✦ SQUAD STREAKS ✦ ";
+  var half = "CREDIT SCORE ✦ SIP ✦ MUTUAL FUNDS ✦ PAPER TRADING ✦ GOALS ✦ DAILY LESSONS ✦ ";
   el.textContent = half + half;
 });
 
@@ -1102,7 +1102,7 @@ form.addEventListener("submit",function(e){
 });
 document.getElementById("copyInvite").addEventListener("click",function(){
   var btn=this, text=document.getElementById("inviteText").textContent;
-  function ok(){ btn.textContent="Copied ✓ Send it to your squad"; setTimeout(function(){btn.textContent="Copy invite for your squad";},2600); }
+  function ok(){ btn.textContent="Copied ✓ Share it with a friend"; setTimeout(function(){btn.textContent="Share with a friend";},2600); }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(ok).catch(function(){ btn.textContent="Copy failed — long-press the text above"; });
   } else { btn.textContent="Long-press the text above to copy"; }

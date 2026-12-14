@@ -297,16 +297,6 @@ input[type=range]{width:100%;accent-color:var(--lime);height:36px;cursor:pointer
 .paper .stat span{color:var(--muted)}
 #tradeMsg{min-height:1.5em;color:var(--lime);font-weight:700;margin-top:.9rem}
 
-/* squad / mascot */
-.squad{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.6rem;align-items:center}
-@media(max-width:860px){.squad{grid-template-columns:1fr}}
-.mascot-card{border-radius:32px;overflow:hidden;border:2px solid #0a0f05;box-shadow:10px 10px 0 var(--lime);transform:rotate(-2deg)}
-.mascot-card img{display:block;width:100%;height:auto;filter:hue-rotate(40deg) saturate(.95)}
-.perks{display:grid;gap:1rem;margin-top:1.6rem}
-.perk{display:flex;gap:1rem;background:var(--panel);border:1px solid rgba(244,247,239,.1);border-radius:18px;padding:1.05rem 1.2rem}
-.perk .dot{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#0d1403}
-.perk h3{font-size:1.12rem;margin-bottom:.25rem}
-.perk p{color:var(--muted);margin:0;font-size:.95rem}
 
 /* founder note */
 .founder{background:linear-gradient(150deg,#16200f,#0c100e 60%);border:1px solid var(--line);border-radius:36px;padding:clamp(1.8rem,5vw,3.4rem);position:relative;overflow:hidden}
