@@ -601,23 +601,24 @@ var Sfx={
   click:function(ch){
     if(!this.ctx) return;
     var t=this.ctx.currentTime;
-    if(ch===" "){ this.tone("sine",210,140,t,0.05,0.035); return; }
-    var n=this.noise(t,0.045);
-    var bp=this.ctx.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=1.1;
-    bp.frequency.value=1900+Math.random()*1500;
+    if(ch===" "){ this.tone("sine",180,120,t,0.07,0.10); return; }
+    /* soft mechanical thock */
+    this.tone("sine",320+Math.random()*80,150,t,0.06,0.22);
+    /* gentle key-top noise, low-passed so it is not harsh */
+    var n=this.noise(t,0.035);
+    var lp=this.ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2600;
     var g=this.ctx.createGain();
-    g.gain.setValueAtTime(0.16,t);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
-    n.connect(bp); bp.connect(g); g.connect(this.master);
-    this.tone("square",640+Math.random()*260,420,t,0.03,0.028);
-    if(ch==="?"){ this.tone("sine",1568,null,t+0.02,0.5,0.07);
-                  this.tone("sine",2093,null,t+0.02,0.38,0.035); }
+    g.gain.setValueAtTime(0.20,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.035);
+    n.connect(lp); lp.connect(g); g.connect(this.master);
+    if(ch==="?"){ this.tone("sine",1568,null,t+0.02,0.45,0.06);
+                  this.tone("sine",2093,null,t+0.02,0.32,0.03); }
   },
   /* carriage-return thunk when a question finishes */
   carriage:function(){
     if(!this.ctx) return;
     var t=this.ctx.currentTime;
-    this.tone("sine",150,72,t,0.14,0.14);
+    this.tone("sine",150,72,t,0.18,0.4);
     var n=this.noise(t,0.07);
     var lp=this.ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=1100;
     var g=this.ctx.createGain();
@@ -867,6 +868,8 @@ document.querySelectorAll(".lang-switch button").forEach(function(b){
    the first tap, so also arm on the first interaction anywhere. */
 if(!window.LUMIO_SOUND||window.LUMIO_SOUND.soundOnByDefault!==false){
   setSound(true);
+  var _try=setInterval(function(){ if(Sfx.ctx){ if(Sfx.ctx.state==="suspended") Sfx.ctx.resume(); else clearInterval(_try); } },400);
+  setTimeout(function(){clearInterval(_try);},20000);
   document.addEventListener("pointerdown",function(){ if(!soundArmed) setSound(true); if(Sfx.ctx&&Sfx.ctx.state==="suspended") Sfx.ctx.resume(); });
 }
 
