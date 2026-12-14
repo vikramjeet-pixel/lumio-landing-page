@@ -942,10 +942,10 @@ if(window.gsap && window.ScrollTrigger && !reduced){
 }
 
 /* ---------- SIP calculator ---------- */
-var cur="GBP";
+var cur="USD";
 var amt=document.getElementById("sipAmt"), yrs=document.getElementById("sipYears"), ret=document.getElementById("sipRet");
 function fmt(v){
-  return new Intl.NumberFormat(cur==="INR"?"en-IN":"en-GB",
+  return new Intl.NumberFormat(cur==="INR"?"en-IN":(cur==="USD"?"en-US":"en-GB"),
     {style:"currency",currency:cur,maximumFractionDigits:0}).format(Math.round(v));
 }
 function sipFV(p,years,annual){
@@ -984,17 +984,21 @@ function calc(){
   document.getElementById("sipArea").setAttribute("d",path(pts)+" L398,128 L2,128 Z");
 }
 [amt,yrs,ret].forEach(function(el){ el.addEventListener("input",calc); });
+var CURS=["USD","GBP","INR","EUR","AED","AUD","CAD","SGD","JPY","CHF","NZD","ZAR","NGN","PKR","BDT","LKR","NPR","PHP","IDR","MYR","THB","VND","KRW","CNY","HKD","SAR","QAR","KWD","SEK","NOK","DKK","PLN","TRY","BRL","MXN","KES","GHS","EGP"];
+var curSel=document.getElementById("curSelect");
+CURS.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; curSel.appendChild(o); });
 function setCur(c){
-  cur=c;
-  document.getElementById("curINR").classList.toggle("on",c==="INR");
+  cur=c; curSel.value=c;
+  document.getElementById("curUSD").classList.toggle("on",c==="USD");
   document.getElementById("curGBP").classList.toggle("on",c==="GBP");
-  if(c==="INR"){ amt.min=100; amt.max=20000; amt.step=100; amt.value=1000; }
+  if(c==="INR"||c==="PKR"||c==="BDT"||c==="LKR"||c==="NPR"||c==="NGN"||c==="KES"||c==="IDR"||c==="VND"||c==="JPY"||c==="KRW"){ amt.min=100; amt.max=50000; amt.step=100; amt.value=5000; }
   else { amt.min=5; amt.max=1000; amt.step=5; amt.value=50; }
   calc();
 }
-document.getElementById("curINR").addEventListener("click",function(){setCur("INR");});
+document.getElementById("curUSD").addEventListener("click",function(){setCur("USD");});
 document.getElementById("curGBP").addEventListener("click",function(){setCur("GBP");});
-setCur("GBP");
+curSel.addEventListener("change",function(){setCur(curSel.value);});
+setCur("USD");
 
 /* ---------- Story cards ---------- */
 document.querySelectorAll(".story").forEach(function(card){

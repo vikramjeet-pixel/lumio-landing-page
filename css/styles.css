@@ -369,3 +369,6 @@ footer .flinks a:hover{color:var(--lime)}
 #gate.strip-mode #stripPhase{opacity:1;transform:scale(1)}
 #typeLines{transition:opacity .6s ease,transform .6s ease}
 #gate.strip-mode #typeLines{opacity:0;transform:translateY(-24px)}
+
+.cur-toggle select{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.55rem .9rem;font:inherit;cursor:pointer}
+.cur-toggle select option{color:#111}
