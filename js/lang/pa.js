@@ -7,5 +7,4 @@ window.LUMIO_LANGS.pa = {
     [{t:"ਤੁਸੀਂ ਜਲਦੀ "},{t:"investing ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",hl:true}]
   ],
   heroTitle: 'ਤੁਹਾਡਾ money <span class="hl">era</span> ਜਲਦੀ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।',
-  skip: "Intro skip ਕਰੋ →"
 };

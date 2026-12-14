@@ -529,9 +529,7 @@ var soundBtn=document.getElementById("soundBtn");
 function updateSoundBtn(){
   soundBtn.classList.toggle("playing",Music.playing);
   soundBtn.setAttribute("aria-pressed",Music.playing?"true":"false");
-  document.getElementById("soundLabel").textContent = Music.playing
-    ? (Music.useFile() ? "Music playing" : "Chant playing")
-    : (LUMIO_AUDIO_SRC ? "Play music" : "Play chant");
+  soundBtn.setAttribute("aria-label",Music.playing?"Turn sound off":"Turn sound on");
 }
 soundBtn.addEventListener("click",function(){ Music.toggle(); });
 
@@ -551,8 +549,7 @@ var gate=document.getElementById("gate"),
     introBar=document.getElementById("introBar"),
     soundHint=document.getElementById("soundHint"),
     rockBtn=document.getElementById("rockSoundBtn"),
-    moneyRain=document.getElementById("moneyRain"),
-    skipBtn=document.getElementById("skipGate");
+    moneyRain=document.getElementById("moneyRain");
 
 /* strap text: identical halves so the -50% run is seamless for 10.5s */
 (function fillStrap(){
@@ -852,14 +849,12 @@ rockBtn.addEventListener("click",function(e){
   setSound(!soundArmed);
 });
 gate.addEventListener("pointerdown",function(e){
-  if(e.target===skipBtn || rockBtn.contains(e.target)) return;
+  if(rockBtn.contains(e.target)) return;
   if(!soundArmed) setSound(true); /* tapping anywhere arms typing + glow sound */
 });
-skipBtn.addEventListener("click",function(){ finishIntro(true); });
 /* language text */
 document.documentElement.lang=LANG;
 var _ht=document.getElementById("heroTitle"); if(_ht&&L.heroTitle) _ht.innerHTML=L.heroTitle;
-if(skipBtn&&L.skip) skipBtn.textContent=L.skip;
 document.querySelectorAll(".lang-switch button").forEach(function(b){
   b.classList.toggle("active",b.dataset.lang===LANG);
   b.addEventListener("click",function(){ try{localStorage.setItem("lumio-lang",b.dataset.lang);}catch(e){} location.reload(); });

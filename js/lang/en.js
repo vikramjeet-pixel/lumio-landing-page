@@ -7,5 +7,4 @@ window.LUMIO_LANGS.en = {
     [{t:"You want to start "},{t:"investing early?",hl:true}]
   ],
   heroTitle: 'Your money <span class="hl">era</span> starts early.',
-  skip: "Skip intro →"
 };

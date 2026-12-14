@@ -61,9 +61,6 @@ button{cursor:pointer}
 .caret{display:inline-block;width:.55ch;height:1em;background:var(--lime);box-shadow:0 0 14px rgba(184,241,53,.9);
   vertical-align:-.12em;margin-left:.08em;animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-#skipGate{position:absolute;top:max(1rem,env(safe-area-inset-top));right:1rem;min-height:44px;padding:.5rem 1rem;border-radius:999px;
-  background:rgba(0,0,0,.35);border:1.5px solid rgba(244,247,239,.3);color:var(--muted);font-weight:600;z-index:5}
-#skipGate:hover{color:var(--lime);border-color:var(--lime)}
 #introCount{position:absolute;top:max(1.25rem,env(safe-area-inset-top));left:1.25rem;z-index:5;
   font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.14em;color:var(--muted);font-size:.9rem}
 #introCount b{color:var(--lime)}
@@ -154,14 +151,14 @@ button{cursor:pointer}
 
 /* sound toggle */
 #soundBtn{position:fixed;right:1rem;bottom:calc(4.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
-  min-height:48px;padding:.65rem 1.1rem;border-radius:999px;border:2px solid var(--ink);background:var(--lime);color:#0d1403;
-  font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.8);display:none;align-items:center;gap:.45rem}
-#soundBtn.on{display:inline-flex}
-#soundBtn .bars{display:inline-flex;gap:2.5px;align-items:flex-end;height:14px}
-#soundBtn .bars b{width:3.5px;background:#0d1403;border-radius:2px;height:5px}
-#soundBtn.playing .bars b{animation:eq .7s ease-in-out infinite alternate}
-#soundBtn.playing .bars b:nth-child(2){animation-delay:.15s}#soundBtn.playing .bars b:nth-child(3){animation-delay:.3s}#soundBtn.playing .bars b:nth-child(4){animation-delay:.45s}
-@keyframes eq{from{height:4px}to{height:14px}}
+  width:52px;height:52px;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--lime);color:#0d1403;
+  box-shadow:0 5px 0 rgba(0,0,0,.8);display:none;place-items:center;cursor:pointer}
+#soundBtn.on{display:grid}
+#soundBtn svg{width:26px;height:26px}
+#soundBtn .waves{opacity:0;transition:opacity .2s}
+#soundBtn .slash{opacity:1;transition:opacity .2s}
+#soundBtn.playing .waves{opacity:1}
+#soundBtn.playing .slash{opacity:0}
 
 /* ---------- NAV ---------- */
 nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(7,9,10,.72);border-bottom:1px solid rgba(244,247,239,.08)}
