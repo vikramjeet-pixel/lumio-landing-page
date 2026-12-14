@@ -369,3 +369,41 @@ footer .flinks a:hover{color:var(--lime)}
 
 .cur-toggle select{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.55rem .9rem;font:inherit;cursor:pointer}
 .cur-toggle select option{color:#111}
+
+/* ===== Reveal-it + strap transitions (no hard cuts) ===== */
+#gateFlash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(60% 50% at 50% 45%,rgba(184,241,53,.85),rgba(56,189,248,.45) 45%,transparent 75%)}
+#gate.revealing #gateFlash{animation:gateFlash .95s cubic-bezier(.22,1,.36,1) both}
+@keyframes gateFlash{0%{opacity:0;transform:scale(.7)}28%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+#gate.revealing .gate-light{--glow:1;filter:brightness(1.7)}
+#gate .gate-light{transition:opacity 1.3s ease,filter .8s ease}
+#revealBtn{position:relative;overflow:hidden}
+#revealBtn::after{content:"";position:absolute;inset:-40%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(184,241,53,.9),transparent 60%)}
+#revealBtn.pressed{animation:revealPress .55s cubic-bezier(.22,1.4,.36,1) both;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.5),inset 0 -4px 10px rgba(0,0,0,.7),
+  0 10px 30px rgba(0,0,0,.7),0 0 60px rgba(184,241,53,.65),0 0 110px rgba(56,189,248,.45)}
+#revealBtn.pressed::after{animation:revealGlow .7s ease-out both}
+@keyframes revealPress{0%{transform:scale(1)}35%{transform:translateY(3px) scale(.94)}
+  70%{transform:translateY(-4px) scale(1.06)}100%{transform:scale(1.03)}}
+@keyframes revealGlow{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+#revealWrap{transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .75s ease}
+#revealWrap.gone{opacity:0;transform:scale(1.14) translateY(-18px);filter:blur(10px)}
+.reveal-q{transition:letter-spacing .75s ease}
+#revealWrap.gone .reveal-q{letter-spacing:.06em}
+/* questions -> strap crossfade: keep both mounted, fade/blur/scale */
+#typeLines{transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1),filter .65s ease}
+#gate.to-strip #typeLines{opacity:0;transform:translateY(-34px) scale(.97);filter:blur(12px)}
+#gate.to-strip .gate-light{--glow:1;filter:brightness(1.85)}
+#stripPhase{display:flex!important;opacity:0;visibility:hidden;transform:scale(1.07);filter:blur(14px);
+  transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),filter .95s ease,visibility 0s linear .95s}
+#gate.strip-mode #stripPhase{opacity:1;visibility:visible;transform:scale(1);filter:blur(0);transition-delay:0s}
+#gate.strip-mode #typeLines{display:flex;opacity:0;visibility:hidden}
+#moneyRain{display:block;opacity:0;transition:opacity 1s ease .35s}
+#gate.strip-mode #moneyRain{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  #gateFlash{display:none}
+  #revealWrap.gone{transform:none;filter:none}
+  #stripPhase{transform:none;filter:none}
+  #gate.to-strip #typeLines{transform:none;filter:none}
+}

@@ -693,7 +693,7 @@ function finishIntro(withMusic){
   updateSoundBtn();
   window.scrollTo(0,0);
   if(window.gsap && !reduced){
-    gsap.to(gate,{yPercent:-100,duration:0.85,ease:"power4.inOut",
+    gsap.to(gate,{yPercent:-100,opacity:0.92,filter:"blur(6px)",duration:0.95,ease:"power4.inOut",
       onComplete:function(){ gate.remove(); heroIn(); }});
   } else {
     gate.remove(); heroIn();
@@ -777,8 +777,14 @@ function makeMoneyRain(){
 function showStrip(){
   if(introDone) return;
   introCount.innerHTML="<b>✦</b> / 03";
-  gate.classList.add("strip-mode");
-  makeMoneyRain();
+  /* smooth handover: questions blur/fade out under a light flare,
+     then the strap scales/fades in — no hard cut */
+  gate.classList.add("to-strip");
+  later(function(){
+    if(introDone) return;
+    gate.classList.add("strip-mode");
+    later(function(){ makeMoneyRain(); },500); /* bills after strap lands */
+  }, reduced?60:680);
   /* progress bar refills across the whole strap so its length reads clearly */
   introBar.style.transition="none"; introBar.style.width="0%";
   void introBar.offsetWidth;
@@ -877,8 +883,12 @@ if(false){
     if(started||introDone) return; started=true;
     setSound(true);
     if(Sfx.ctx&&Sfx.ctx.state==="suspended") Sfx.ctx.resume();
-    if(revealWrap) revealWrap.classList.add("gone");
-    later(function(){ typeQuestion(0); },450);
+    if(revealBtn) revealBtn.classList.add("pressed");
+    gate.classList.add("revealing");
+    if(soundArmed) Sfx.knock();
+    later(function(){ if(revealWrap) revealWrap.classList.add("gone"); }, reduced?40:260);
+    later(function(){ gate.classList.remove("revealing"); }, reduced?80:1100);
+    later(function(){ typeQuestion(0); }, reduced?120:780);
     later(function(){ finishIntro(false); },45000);
   }
   if(revealBtn) revealBtn.addEventListener("click",function(e){ e.stopPropagation(); startIntro(); });
