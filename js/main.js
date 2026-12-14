@@ -877,8 +877,16 @@ if(!window.LUMIO_SOUND||window.LUMIO_SOUND.soundOnByDefault!==false){
 if(false){
   finishIntro(false);
 } else {
-  later(function(){ typeQuestion(0); },550);
-  later(function(){ finishIntro(false); },45000); /* failsafe: never trap anyone in the intro */
+  var revealBtn=document.getElementById("revealBtn"), revealWrap=document.getElementById("revealWrap"), started=false;
+  function startIntro(){
+    if(started||introDone) return; started=true;
+    setSound(true);
+    if(Sfx.ctx&&Sfx.ctx.state==="suspended") Sfx.ctx.resume();
+    if(revealWrap) revealWrap.classList.add("gone");
+    later(function(){ typeQuestion(0); },450);
+    later(function(){ finishIntro(false); },45000);
+  }
+  if(revealBtn) revealBtn.addEventListener("click",function(e){ e.stopPropagation(); startIntro(); });
 }
 
 /* ---------- Confetti burst (waitlist success) ---------- */
