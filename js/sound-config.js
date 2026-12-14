@@ -5,7 +5,7 @@ window.LUMIO_SOUND = {
   /* Your own song file: put the file in the assets/ folder and
      write its path here, e.g. "assets/lumio-theme.mp3".
      Leave "" to use the built-in original money chant. */
-  audioSrc: "",
+  audioSrc: "assets/videoplayback",
 
   loop: false,            // true = song repeats, false = plays once
   volume: 0.85,           // 0.0 (silent) to 1.0 (full)
