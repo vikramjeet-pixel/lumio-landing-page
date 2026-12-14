@@ -836,7 +836,7 @@ function setSound(on){
   rockBtn.setAttribute("aria-pressed",on?"true":"false");
   rockBtn.setAttribute("aria-label",on?"Turn intro sound off":"Turn intro sound on");
   if(on){
-    Sfx.init();
+    Sfx.init(); if(Sfx.ctx&&Sfx.ctx.state==="suspended") Sfx.ctx.resume();
     soundHint.textContent=gate.classList.contains("strip-mode") ?
       "Sound on ✦ here comes the Lumio" : "Sound on";
     if(gate.classList.contains("strip-mode") && !Music.playing) Music.start(true,true);
@@ -867,7 +867,7 @@ document.querySelectorAll(".lang-switch button").forEach(function(b){
    the first tap, so also arm on the first interaction anywhere. */
 if(!window.LUMIO_SOUND||window.LUMIO_SOUND.soundOnByDefault!==false){
   setSound(true);
-  document.addEventListener("pointerdown",function once(){ if(!soundArmed) setSound(true); else if(window.Sfx&&Sfx.ctx&&Sfx.ctx.state==="suspended") Sfx.ctx.resume(); document.removeEventListener("pointerdown",once); });
+  document.addEventListener("pointerdown",function(){ if(!soundArmed) setSound(true); if(Sfx.ctx&&Sfx.ctx.state==="suspended") Sfx.ctx.resume(); });
 }
 
 
