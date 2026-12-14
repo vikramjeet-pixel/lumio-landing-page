@@ -815,6 +815,7 @@ function typeQuestion(idx){
     if(introDone){ clearInterval(typeIv); typeIv=null; return; }
     i++;
     d.innerHTML=segHTML(segs,full.slice(0,i)); d.appendChild(caret);
+    if(soundArmed) Sfx.click(full.charAt(i-1));
     
     if(i>=full.length){
       clearInterval(typeIv); typeIv=null;
