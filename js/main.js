@@ -657,7 +657,7 @@ var Sfx={
 };
 document.documentElement.classList.add("locked");
 
-var LANG=(function(){try{return localStorage.getItem("lumio-lang")||"en";}catch(e){return "en";}})();
+var LANG="en";
 var L=(window.LUMIO_LANGS&&window.LUMIO_LANGS[LANG])||window.LUMIO_LANGS.en;
 var QUESTIONS=L.questions;
 function segHTML(segs,shown){
@@ -790,7 +790,7 @@ function showStrip(){
   void stripPhase.offsetWidth;
   stripPhase.classList.add("run");
   if(soundArmed){
-    Sfx.glow(5);
+    
     if(!Music.playing) Music.start(true,true); /* long-form groove for the strap */
   }
   soundHint.textContent=soundArmed ? "Sound on ✦ here comes the Lumio" :
@@ -805,7 +805,7 @@ function typeQuestion(idx){
   introCount.innerHTML="<b>0"+(idx+1)+"</b> / 03";
   introBar.style.width=(idx/QUESTIONS.length*100)+"%";
   gate.style.setProperty("--glow",(0.42+idx*0.11).toFixed(2)); /* light builds up */
-  if(soundArmed) Sfx.glow(idx);
+  
   var segs=QUESTIONS[idx], full=segs.map(function(sg){return sg.t;}).join("");
   var d=document.createElement("div"); d.className="type-line";
   typeBox.innerHTML=""; typeBox.appendChild(d); /* only ONE question on screen */
@@ -815,10 +815,10 @@ function typeQuestion(idx){
     if(introDone){ clearInterval(typeIv); typeIv=null; return; }
     i++;
     d.innerHTML=segHTML(segs,full.slice(0,i)); d.appendChild(caret);
-    if(soundArmed) Sfx.click(full.charAt(i-1)); /* typing sound, per character */
+    
     if(i>=full.length){
       clearInterval(typeIv); typeIv=null;
-      if(soundArmed) Sfx.carriage();
+      
       later(function(){
         if(introDone) return;
         caret.remove();
@@ -835,9 +835,9 @@ function setSound(on){
   rockBtn.setAttribute("aria-pressed",on?"true":"false");
   rockBtn.setAttribute("aria-label",on?"Turn intro sound off":"Turn intro sound on");
   if(on){
-    Sfx.init(); Sfx.glow(2);
+    Sfx.init();
     soundHint.textContent=gate.classList.contains("strip-mode") ?
-      "Sound on ✦ here comes the Lumio" : "Sound on ✦ typing + light";
+      "Sound on ✦ here comes the Lumio" : "Sound on";
     if(gate.classList.contains("strip-mode") && !Music.playing) Music.start(true,true);
   } else {
     soundHint.textContent="Sound off — tap the rock button to bring it back";
@@ -846,7 +846,7 @@ function setSound(on){
 }
 rockBtn.addEventListener("click",function(e){
   e.stopPropagation();
-  Sfx.knock(); /* stone knock either way, then toggle */
+  
   setSound(!soundArmed);
 });
 gate.addEventListener("pointerdown",function(e){
@@ -870,8 +870,8 @@ if(!window.LUMIO_SOUND||window.LUMIO_SOUND.soundOnByDefault!==false){
 }
 
 
-if(reduced){
-  finishIntro(false); /* no typing, no strap — straight to the landing page */
+if(false){
+  finishIntro(false);
 } else {
   later(function(){ typeQuestion(0); },550);
   later(function(){ finishIntro(false); },45000); /* failsafe: never trap anyone in the intro */
@@ -930,7 +930,7 @@ if(window.gsap && window.ScrollTrigger && !reduced){
 }
 
 /* ---------- SIP calculator ---------- */
-var cur="INR";
+var cur="GBP";
 var amt=document.getElementById("sipAmt"), yrs=document.getElementById("sipYears"), ret=document.getElementById("sipRet");
 function fmt(v){
   return new Intl.NumberFormat(cur==="INR"?"en-IN":"en-GB",
@@ -982,7 +982,7 @@ function setCur(c){
 }
 document.getElementById("curINR").addEventListener("click",function(){setCur("INR");});
 document.getElementById("curGBP").addEventListener("click",function(){setCur("GBP");});
-calc();
+setCur("GBP");
 
 /* ---------- Story cards ---------- */
 document.querySelectorAll(".story").forEach(function(card){

@@ -349,7 +349,6 @@ footer .flinks a:hover{color:var(--lime)}
   html{scroll-behavior:auto}.reveal-up{opacity:1;transform:none}
 }
 
-#gate{display:none!important}
 /* language switcher */
 .lang-switch{position:fixed;right:14px;bottom:14px;z-index:120;display:flex;gap:6px;background:rgba(10,12,16,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
 .lang-switch button{border:0;background:transparent;color:#fff;font:600 13px/1 inherit;padding:8px 12px;border-radius:999px;cursor:pointer}
