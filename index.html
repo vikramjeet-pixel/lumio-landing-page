@@ -13,7 +13,25 @@
 
 <noscript></noscript>
 <link rel="stylesheet" href="css/styles.css">
-</head>
+<style>
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:1px solid rgba(244,247,239,.16);background:rgba(244,247,239,.06);cursor:pointer;position:relative;z-index:80;flex:none}
+.burger span{display:block;width:22px;height:2.5px;margin:4.5px auto;border-radius:99px;background:#f4f7ef;transition:transform .35s cubic-bezier(.6,0,.2,1),opacity .25s}
+body.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:70;background:radial-gradient(600px 400px at 85% -5%,rgba(184,241,53,.22),transparent 60%),rgba(7,9,10,.97);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;padding:6rem 1.6rem 2.5rem;opacity:0;pointer-events:none;transform:translateY(-14px);transition:opacity .35s ease,transform .35s cubic-bezier(.6,0,.2,1)}
+body.menu-open .mobile-menu{opacity:1;pointer-events:auto;transform:none}
+body.menu-open{overflow:hidden}
+.mobile-menu a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#f4f7ef;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2rem,9vw,2.9rem);letter-spacing:-.02em;padding:.55rem 0;border-bottom:1px solid rgba(244,247,239,.09);opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mobile-menu a small{font-family:"Instrument Sans",sans-serif;font-size:.8rem;font-weight:700;color:#b8f135;letter-spacing:.14em}
+body.menu-open .mobile-menu a{opacity:1;transform:none}
+body.menu-open .mobile-menu a:nth-child(1){transition-delay:.05s}body.menu-open .mobile-menu a:nth-child(2){transition-delay:.11s}body.menu-open .mobile-menu a:nth-child(3){transition-delay:.17s}body.menu-open .mobile-menu a:nth-child(4){transition-delay:.23s}body.menu-open .mobile-menu a:nth-child(5){transition-delay:.29s}
+.mobile-menu a.join{color:#0a0d05;background:#b8f135;border-radius:18px;padding:1rem 1.2rem;margin-top:1.4rem;border-bottom:none;font-size:1.35rem}
+.mobile-menu a.join small{color:#0a0d05}
+@media(max-width:760px){.burger{display:block}nav .btn{display:none}}
+@media(min-width:761px){.mobile-menu{display:none}}
+@media(prefers-reduced-motion:reduce){.mobile-menu,.mobile-menu a,.burger span{transition:none}}
+</style></head>
 <body>
 <!-- ===== INTRO: questions type slowly under the light → HERE COMES THE LUMIO
      strap runs 10+ seconds → landing hero ===== -->
@@ -66,8 +84,17 @@
       <a href="creators.html">Creators</a><a href="apps.html">Apps</a><a href="#calculator">SIP calculator</a>
     </div>
     <a class="btn" href="#join">Join waitlist</a>
-  </div>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+<a href="#top">Home<small>01</small></a>
+<a href="creators.html">Creators<small>02</small></a>
+<a href="apps.html">Apps<small>03</small></a>
+<a href="#calculator">SIP calculator<small>04</small></a>
+<a class="join" href="#join">Join waitlist<small>→</small></a>
+</div>
+<script>(function(){var b=document.querySelector(".burger"),m=document.getElementById("mobileMenu");if(!b||!m)return;function set(open){document.body.classList.toggle("menu-open",open);b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close menu":"Open menu");m.setAttribute("aria-hidden",String(!open));}b.addEventListener("click",function(){set(!document.body.classList.contains("menu-open"));});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false);});});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});})();</script>
 
 <main id="top">
 <!-- ===== LANDING HOME: arrives after the strip ===== -->
